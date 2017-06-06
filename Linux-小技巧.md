@@ -26,3 +26,17 @@ A -> B
 		
 同上步骤设置  B -> A
 ```
+#  CentOS 关闭防火墙
+```
+sudo systemctl stop firewalld.service #停止firewall
+sudo systemctl disable firewalld.service #禁止firewall开机启动
+```
+# CentOS  设置 hostname
+```
+hostnamectl set-hostname qtj001
+```
+# CentOS 脚本颜色
+```
+export PS1="\[\e[31;1m\]\u@\h\[\e[31;1m\] \w \$\[\e[32;0m\]"
+export PS1="\[\e[35;1m\]\u@\h\[\e[35;1m\] \w \$\[\e[32;0m\]"
+```
