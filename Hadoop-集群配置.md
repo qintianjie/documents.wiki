@@ -85,3 +85,34 @@ export HADOOP_INSTALL=$HADOOP_HOM
     </property>
 </configuration>
 ```
+# 设置 slave
+```
+tar -zcvf etc.tar.gz etc
+scp etc.tar.gz qtj002:/opt/dev/service/hadoop
+...
+scp etc.tar.gz qtj005:/opt/dev/service/hadoop
+分别到各机器解压
+```
+# 启动
+### 去掉 namenode
+```
+qtj001:  ./bin/hdfs namenode -format
+         ./sbin/hadoop-daemon.sh start namenode
+```
+### 启动 datanode
+qtj001:/opt/dev/service/hadoop/etc/hadoop/slave 加入如下内容：
+```
+qtj002
+qtj003
+qtj004
+```
+执行
+```
+./sbin/start-dfs.sh
+```
+### 单独启动 datanode (qtj005机器)
+```
+qtj005:  ./sbin/hadoop-daemon.sh start datanode
+```
+# 验证
+http://192.168.56.201:50070
