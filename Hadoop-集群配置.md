@@ -116,3 +116,5 @@ qtj005:  ./sbin/hadoop-daemon.sh start datanode
 ```
 # 验证
 http://192.168.56.201:50070
+![image](https://github.com/qintianjie/documents/blob/master/pics/simple/50070.png)
+![image](https://github.com/qintianjie/documents/blob/master/pics/simple/50070_datanode.png)
