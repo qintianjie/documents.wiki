@@ -44,3 +44,27 @@ Arguments:
 ```
 
 执行，验证
+# ZK Cluster 配置
+zoo.cfg 配置如下：
+```
+dataDir=D:/dev/workspace-neno3/zk001/data
+clientPort=2181
+
+tickTime=3000
+initLimit=10
+syncLimit=5
+autopurge.snapRetainCount=5
+snapCount=1000
+server.1=localhost:2881:3881
+server.2=localhost:2882:3882
+server.3=localhost:2883:3883
+```
+前两行不同，后面配置一样。   
+在 xxx/data 新建 myid, 设置其内容为 1  
+
+同理配置  zk002, zk003, 不同的地方包括：  
+dataDir  
+clientPort  
+myid  
+
+启动，验证
