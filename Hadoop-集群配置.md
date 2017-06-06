@@ -1,0 +1,61 @@
+# 机器准备
+通过 VMWare 安装5台机器，信息如下：
+```
+192.168.56.201 qtj001
+192.168.56.202 qtj002
+192.168.56.203 qtj003
+192.168.56.204 qtj004
+192.168.56.205 qtj005
+```
+设置 /etc/hosts
+关闭 防火墙
+设置 ssh 免登录
+
+# 准备 hadoop
+1. 配置Java home
+2. 在 x.201 创建目录  mkdir -p /opt/dev/service/hadoop
+3. 下载最新 hadoop(2.8.0) 解压到上述目录，进行如下配置
+### ~/.bashrc
+```
+export JAVA_HOME=/opt/dev/service/jdk
+export PATH=$JAVA_HOME/bin:$PATH
+
+export HADOOP_HOME=/opt/dev/service/hadoop
+export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin
+
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+
+export YARN_HOME=$HADOOP_HOME
+export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+export HADOOP_INSTALL=$HADOOP_HOM
+```
+### core-site.xml
+```
+<configuration>
+    <!--NameNode URI-->
+    <property>
+      <name>fs.defaultFS</name>
+      <value>hdfs://qtj001:9000</value>
+    </property>
+    <!-- Size of read/write buffer used in SequenceFiles -->
+    <property>
+        <name>io.file.buffer.size</name>
+        <value>131072</value>
+    </property>
+</configuration>
+```
+### hdfs-site.xml
+```
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>2</value>
+    </property>
+    <property>
+        <name>dfs.permissions.enabled</name>
+        <value>false</value>
+    </property>
+</configuration>
+```
