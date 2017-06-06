@@ -7,9 +7,9 @@
 192.168.56.204 qtj004
 192.168.56.205 qtj005
 ```
-设置 /etc/hosts
-关闭 防火墙
-设置 ssh 免登录
+设置 /etc/hosts   
+关闭 防火墙   
+设置 ssh 免登录   
 
 # 准备 hadoop
 1. 配置Java home
