@@ -1,16 +1,19 @@
-## Eclipse 导入 ZK 源码 
+#  Eclipse 导入 ZK 源码 
 
-安装 ant, java 等
+### 安装 ant, java ，下载源码并编译
 ```
 1.  git clone https://github.com/apache/zookeeper.git
 2.  cd zookeeper
 3.  ant eclipse  (Linux OK， Windows 会提示Java 证书有问题，如下处理)
 4.  配置 zookeeper/conf/zoo.cfg
 5.  打开 eclipse, import exist project
-6.  
-7.  
+6.  eclipse -> zookeeper -> Properties -> Java Compiler -> 将 Enable Project specific settings 的勾去掉 （去掉编译错误提示）
+7.  eclipse -> zookeeper -> Properties -> Java Build Path -> Libraries -> Add Class Folder -> zookeeper/conf
+8.  (可选) eclipse -> zookeeper -> Properties -> Java Build Path -> Source 
+           删除对应 included
+           设置 Default output folder ->  zookeeper/target/classes
 ```
-Windows 证书问题解决
+### Windows 证书问题解决
 ```
 1. 根据错误提示，知道是 ant-eclipse 下载问题。
 2. 打开 zookeeper/build.xml  找到对应 <target name="ant-eclipse-download" ...> (倒数第三个)
@@ -18,3 +21,26 @@ Windows 证书问题解决
 4. 修改 zookeeper/build.xml，删除对应 target
 5. 修改 <target name="eclipse" ...> (倒数第二个)对应的依赖，将 depends="..." 里对应 ant-eclipse-download 删除
 ```
+### zoo.cfg sample
+```
+tickTime=3000
+initLimit=10
+syncLimit=5
+dataDir=D:/dev/workspace-neno3/zk001/data
+clientPort=2181
+autopurge.snapRetainCount=5
+snapCount=1000
+```
+### 配置 Eclipse  执行
+Java Application 配置如下：
+```
+Name: 任意， 如
+Project: zookeeper
+Main Class: org.apache.zookeeper.server.quorum.QuorumPeerMain
+
+Arguments:
+   Program arguments: -> D:/dev/workspace-neno3/zk001/conf/zoo.cfg
+   VM arguments: -> -Dzookeeper.log.dir=D:/dev/workspace-neno3/zk001/logs -Dzookeeper.root.logger=DEBUG,CONSOLE
+```
+
+执行，验证
