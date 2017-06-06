@@ -59,3 +59,29 @@ export HADOOP_INSTALL=$HADOOP_HOM
     </property>
 </configuration>
 ```
+### mapred-site.xml
+```
+<configuration>
+    <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property>
+</configuration>
+```
+### yarn-site.xml
+```
+<configuration>
+    <property>
+        <name>yarn.resourcemanager.hostname</name>
+        <value>qtj001</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.bind-host</name>
+        <value>192.168.56.201</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+    </property>
+</configuration>
+```
