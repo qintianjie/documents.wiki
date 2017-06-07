@@ -94,7 +94,7 @@ scp etc.tar.gz qtj005:/opt/dev/service/hadoop
 分别到各机器解压
 ```
 # 启动
-### 去掉 namenode
+### 启动 namenode
 ```
 qtj001:  ./bin/hdfs namenode -format
          ./sbin/hadoop-daemon.sh start namenode
