@@ -40,7 +40,7 @@ Main Class: org.apache.zookeeper.server.quorum.QuorumPeerMain
 
 Arguments:
    Program arguments: -> D:/dev/workspace-neno3/zk001/conf/zoo.cfg
-   VM arguments: -> -Dzookeeper.log.dir=D:/dev/workspace-neno3/zk001/logs -Dzookeeper.root.logger=DEBUG,CONSOLE
+   VM arguments: -> -Dzookeeper.log.dir=D:/dev/workspace-neno3/zk001/logs -Dzookeeper.root.logger=DEBUG,CONSOLE -Dzookeeper.admin.serverPort=8081
 ```
 
 执行，验证
