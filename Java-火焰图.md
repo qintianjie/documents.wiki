@@ -23,8 +23,7 @@ cp FlameGraph/flamegraph.pl  perf-map-agent/out
 java -XX:+PreserveFramePointer -jar flume.jar 
 ```
 7. jps 记下其 pid  
-8. sudo perf record -F 99 -a -g -- sleep 30   
-9. 另开一个 terminal 执行
+8. 执行
 ```
 sudo perf record -F 99 -a -g -- sleep 30 java -cp attach-main.jar:$JAVA_HOME/lib/tools.jar net.virtualvoid.perf.AttachOnce 10262
 ```
