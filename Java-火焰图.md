@@ -8,7 +8,7 @@ cd perf-map-agent
 cmake .
 make
 ```
-这里会生成一个out目录及相关文件
+这里会生成一个out目录及相关文件  
 4. get FlameGraph
 ```
 git clone --depth=1 https://github.com/brendangregg/FlameGraph
@@ -18,3 +18,19 @@ git clone --depth=1 https://github.com/brendangregg/FlameGraph
 cp FlameGraph/stackcollapse-perf.pl  perf-map-agent/out
 cp FlameGraph/flamegraph.pl  perf-map-agent/out
 ```
+6. 启动Java项目，带指定参数 -XX:+PreserveFramePointer
+```
+java -XX:+PreserveFramePointer -jar flume.jar 
+```
+7. jps 记下其 pid  
+8. sudo perf record -F 99 -a -g -- sleep 30   
+9. 另开一个 terminal 执行
+```
+sudo perf record -F 99 -a -g -- sleep 30 java -cp attach-main.jar:$JAVA_HOME/lib/tools.jar net.virtualvoid.perf.AttachOnce 10262
+```
+其中 10262 即为7记录的 pid
+10. 生成  SVG 文件
+```
+sudo perf script | ./stackcollapse-perf.pl | ./flamegraph.pl --color=java --hash > flamegraph.svg
+```
+11. 浏览器（如 chrome） 查看结果
