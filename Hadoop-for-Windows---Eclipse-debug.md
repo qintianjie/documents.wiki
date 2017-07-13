@@ -36,3 +36,33 @@ log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more in
 17/07/13 15:28:15 INFO ipc.Client: Retrying connect to server: 0.0.0.0/0.0.0.0:8032. Already tried 2 time(s); retry policy is RetryUpToMaximumCountWithFixedSleep(maxRetries=10, sleepTime=1000 MILLISECONDS)
 ```
 将 core-site.xml, hdfs-site.xml, yarn-site.xml, mapred-site.xml 放到 eclipse 执行路径里，如 src/main/resources　
+
+##　Exception message: /bin/bash: line 0: fg: no job control
+```
+17/07/13 15:31:40 INFO mapreduce.Job: Job job_1499925703157_0003 failed with state FAILED due to: Application application_1499925703157_0003 failed 2 times due to AM Container for appattempt_1499925703157_0003_000002 exited with  exitCode: 1
+Failing this attempt.Diagnostics: Exception from container-launch.
+Container id: container_e01_1499925703157_0003_02_000001
+Exit code: 1
+Exception message: /bin/bash: line 0: fg: no job control
+
+Stack trace: ExitCodeException exitCode=1: /bin/bash: line 0: fg: no job control
+
+	at org.apache.hadoop.util.Shell.runCommand(Shell.java:972)
+	at org.apache.hadoop.util.Shell.run(Shell.java:869)
+	at org.apache.hadoop.util.Shell$ShellCommandExecutor.execute(Shell.java:1170)
+	at org.apache.hadoop.yarn.server.nodemanager.DefaultContainerExecutor.launchContainer(DefaultContainerExecutor.java:236)
+	at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:305)
+	at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:84)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at java.lang.Thread.run(Thread.java:745)
+
+
+Container exited with a non-zero exit code 1
+For more detailed output, check the application tracking page: http://qtj001:8088/cluster/app/application_1499925703157_0003 Then click on links to logs of each attempt.
+. Failing the application.
+17/07/13 15:31:40 INFO mapreduce.Job: Counters: 0
+result: 1
+```
+代码增加　**conf.set("mapreduce.app-submission.cross-platform", "true");**
