@@ -6,3 +6,13 @@ HADOOP_HOME=D:\dev\hadoop
 HADOOP_USER_NAME=my
 PATH=%PATH%;D:\dev\hadoop\bin
 ```
+## hadoop 配置文件
+```
+将 hadoop_cluster 任意一台  $HADOOP_HOME/etc 拷贝覆盖到 windows 对应目录
+
+```
+## eclipse 配置
+```
+将 hadoop-eclipse-plugin-2.7.3.jar 加入 eclipse\plugins
+```
+## 
