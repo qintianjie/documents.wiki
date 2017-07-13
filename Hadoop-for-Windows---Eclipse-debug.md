@@ -20,4 +20,10 @@ PATH=%PATH%;D:\dev\hadoop\bin
 ![image](https://github.com/qintianjie/documents/blob/master/pics/simple/eclipse_hadoop.png)
 
 #　运行问题解决
-##
+##　缺少log4j的warning
+```
+log4j:WARN No appenders could be found for logger (org.apache.hadoop.metrics2.lib.MutableMetricsFactory).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+```
+参考网络，增加log4j.properties配置
