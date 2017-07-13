@@ -19,4 +19,5 @@ PATH=%PATH%;D:\dev\hadoop\bin
 在 eclipse 里选择 map/reduce视图，按下图箭头步骤连接，成功后如左上角所示：　　　
 ![image](https://github.com/qintianjie/documents/blob/master/pics/simple/eclipse_hadoop.png)
 
-## 
+#　运行问题解决
+##
