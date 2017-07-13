@@ -16,4 +16,7 @@ PATH=%PATH%;D:\dev\hadoop\bin
 ```
 将 hadoop-eclipse-plugin-2.7.3.jar 加入 eclipse\plugins
 ```
+在 eclipse 里选择 map/reduce视图，按下图箭头步骤连接，成功后如左上角所示：　　　
+![image](https://github.com/qintianjie/documents/blob/master/pics/simple/eclipse_hadoop.png)
+
 ## 
