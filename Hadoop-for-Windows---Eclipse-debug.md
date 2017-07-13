@@ -37,7 +37,7 @@ log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more in
 ```
 将 core-site.xml, hdfs-site.xml, yarn-site.xml, mapred-site.xml 放到 eclipse 执行路径里，如 src/main/resources　
 
-##　Exception message: /bin/bash: line 0: fg: no job control
+## Exception message: /bin/bash: line 0: fg: no job control
 ```
 17/07/13 15:31:40 INFO mapreduce.Job: Job job_1499925703157_0003 failed with state FAILED due to: Application application_1499925703157_0003 failed 2 times due to AM Container for appattempt_1499925703157_0003_000002 exited with  exitCode: 1
 Failing this attempt.Diagnostics: Exception from container-launch.
@@ -66,3 +66,32 @@ For more detailed output, check the application tracking page: http://qtj001:808
 result: 1
 ```
 代码增加　**conf.set("mapreduce.app-submission.cross-platform", "true");**
+
+## 时间 Unauthorized request to start container
+```
+15/02/26 16:41:04 INFO mapreduce.Job:  map 0% reduce 0%
+15/02/26 16:41:04 INFO mapreduce.Job: Job job_1424968835929_0001 failed with state FAILED due to: Application application_1424968835929_0001 failed 2 times due to Error launching appattempt_1424968835929_0001_000002. Got exception: org.apache.hadoop.yarn.exceptions.YarnException: Unauthorized request to start container. 
+This token is expired. current time is 1424969604829 found 1424969463686
+at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:57)
+at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+at java.lang.reflect.Constructor.newInstance(Constructor.java:526)
+```
+主要是 cluster 机器没有进行时间同步，用 root 帐号进行 ntpdate xxx 即可。 自己配置如下： 
+### 1. server 机器配置：
+server(192.168.56.201) 的 /etc/ntp.conf 增加三行：
+```
+restrict 192.168.56.0 mask 255.255.255.0
+# 注： 把其他 server 注掉
+server 127.127.1.0 fudge  
+127.127.1.0 stratum 8
+```
+### 2. 重启
+```
+systemctl restart ntpd
+```
+### 3. 其他机器同步
+```
+ntpdate 192.168.56.201
+```
+
