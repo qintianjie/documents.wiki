@@ -78,6 +78,14 @@ source ~/.bashrc
 mysql -uroot -proot
 ```
 
+# 小技巧
+通过 alias 配置傻瓜式启动方式
+
+vim ~/.bashrc
+```
+alias mysqlstart='/usr/local/mysql/bin/mysqld --user=qtj &'
+```
+
 
 
 
