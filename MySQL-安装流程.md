@@ -54,7 +54,7 @@ bin/mysql_ssl_rsa_setup
 ```
 # 设置和验证
 ```
- bin/mysqld_safe --user=mysql &
+ bin/mysqld_safe --user=qtj &
  sudo cp support-files/mysql.server /etc/init.d/mysql
  ./bin/mysql -uroot -p  // 密码为上步日志里的 "d4jf)ttwrNfl"
 ```
