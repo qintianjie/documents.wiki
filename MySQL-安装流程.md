@@ -108,6 +108,20 @@ sudo vi /etc/security/limits.conf  添加后重启机器:
      *   soft    nofile      65535
      *   hard    nofile      65535
 ```
+### 问题2
+```
+2017-07-25T08:49:17.930917Z 0 [ERROR] Plugin group_replication reported: 'This member has more executed transactions than those present in the group. Local transactions: 4ba62144-7115-11e7-aec7-000c29ccc0cb:1-3 > Group transactions: 34888898-43e5-4e23-9378-72ef1edf0757:1-7,
+91e08a54-7112-11e7-bc89-000c29326c3b:1-3'
+2017-07-25T08:49:17.930945Z 0 [ERROR] Plugin group_replication reported: 'The member contains transactions not present in the group. The member will now exit the group.'
+2017-07-25T08:49:17.930949Z 0 [Note] Plugin group_replication reported: 'To force this member into the group you can use the group_replication_allow_local_disjoint_gtids_join option'
+2017-07-25T08:49:18.934717Z 3 [Note] Plugin group_replication reported: 'Going to wait for view modification'
+```
+解决方案
+```
+set global group_replication_allow_local_disjoint_gtids_join=ON;
+再
+START GROUP_REPLICATION;
+```
 
 
 
