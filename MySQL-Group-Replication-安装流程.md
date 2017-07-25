@@ -114,6 +114,7 @@ SELECT * FROM performance_schema.replication_group_members;
 ```
 
 ### 验证
+```
 (root@localhost) [sample]> SELECT * FROM performance_schema.replication_group_members;
 +---------------------------+--------------------------------------+-------------+-------------+--------------+
 | CHANNEL_NAME              | MEMBER_ID                            | MEMBER_HOST | MEMBER_PORT | MEMBER_STATE |
@@ -122,7 +123,7 @@ SELECT * FROM performance_schema.replication_group_members;
 | group_replication_applier | 91e08a54-7112-11e7-bc89-000c29326c3b | qtj001      |        3306 | ONLINE       |
 | group_replication_applier | 95ac3ee3-7118-11e7-b795-000c29ccc0cb | qtj002      |        3306 | ONLINE       |
 +---------------------------+--------------------------------------+-------------+-------------+--------------+
-
+```
 
 在第2、3台机器执行：
 ```
