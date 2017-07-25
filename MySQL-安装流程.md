@@ -97,13 +97,13 @@ vim ~/.bashrc
 alias mysqlstart='/usr/local/mysql/bin/mysqld --user=qtj &'
 ```
 
-# 问题解决
+# 问题及解决方案
 ### 2017-07-25T06:35:08.247027Z 0 [Warning] Changed limits: max_open_files: 1024 (requested 5000)
 ```
 ulimit -a   --> "open files (-n) 1024"
 sudo vi /etc/security/limits.conf  添加后重启机器:
      *   soft    nofile      65535
-     *    hard    nofile      65535
+     *   hard    nofile      65535
 ```
 
 
