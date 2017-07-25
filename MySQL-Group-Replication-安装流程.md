@@ -1,3 +1,5 @@
+### 参考： http://www.linuxidc.com/Linux/2017-03/142378.htm 
+
 # 机器准备
 ```
 qtj001  192.168.56.201/24
@@ -67,4 +69,46 @@ for i in 2 3; do  scp ~/.my.cnf qtj00$i:~/.my.cnf; done
 ```
 server_id=201
 loose-group_replication_local_address = "192.168.56.201:33061"
+```
+
+### 第一台机器配置
+```
+SET SQL_LOG_BIN=0;
+CREATE USER mgr@'%';
+GRANT REPLICATION SLAVE ON *.* TO mgr@'%' IDENTIFIED BY 'mgr';
+FLUSH PRIVILEGES;
+SET SQL_LOG_BIN=1;
+CHANGE MASTER TO MASTER_USER='mgr', MASTER_PASSWORD='mgr' FOR CHANNEL 'group_replication_recovery';
+
+INSTALL PLUGIN group_replication SONAME 'group_replication.so';
+SELECT * FROM information_schema.plugins WHERE PLUGIN_NAME LIKE '%group%'\G
+SET GLOBAL group_replication_bootstrap_group=ON;
+START GROUP_REPLICATION;
+SET GLOBAL group_replication_bootstrap_group=OFF;
+SELECT * FROM performance_schema.replication_group_members;
+
+
+CREATE DATABASE test;
+USE test;
+CREATE TABLE sample(id int PRIMARY KEY, name varchar(20)) CHARACTER SET utf8;
+  INSERT INTO tb_test VALUES(1,'name1');
+  INSERT INTO tb_test VALUES(2,'name2');
+  UPDATE tb_test SET name='name2new' WHERE id=2;
+  SELECT * FROM sample;
+```
+
+### 第二、三台机器配置
+```
+SET SQL_LOG_BIN=0;
+create user mgr@'%';
+GRANT REPLICATION SLAVE ON *.* TO mrg@'%' IDENTIFIED BY 'mgr';
+FLUSH PRIVILEGES;
+SET SQL_LOG_BIN=1;
+CHANGE MASTER TO MASTER_USER='mgr', MASTER_PASSWORD='mgr'  FOR CHANNEL 'group_replication_recovery';
+
+INSTALL PLUGIN group_replication SONAME 'group_replication.so';
+show plugins;
+set global group_replication_allow_local_disjoint_gtids_join=ON;
+START GROUP_REPLICATION;
+SELECT * FROM performance_schema.replication_group_members;
 ```
