@@ -1,3 +1,56 @@
+# 无解释安装
+
+
+```
+tar -zxvf mysql-5.7.19-linux-glibc2.12-x86_64.tar.gz
+sudo mv mysql-5.7.19-linux-glibc2.12-x86_64 /usr/local/mysql
+sudo mkdir -p /usr/local/data/mysql
+sudo mkdir -p /usr/local/logs/mysql
+sudo chown -R qtj.qtj /usr/local/data
+sudo chown -R qtj.qtj /usr/local/logs
+
+bin/mysqld --initialize --user=qtj --initialize-insecure
+bin/mysqld_safe --user=qtj &
+./bin/mysql -uroot -p
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'root';
+grant all privileges on *.* to 'root' @'%' identified by 'root';
+flush privileges;
+```
+# ~/.my.cnf 配置
+```
+[client]
+default-character-set = utf8mb4
+port=3306
+socket=/usr/local/data/mysql/mysql.sock
+
+[mysqld]
+# 字符编码
+character-set-client-handshake = FALSE
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+init_connect='SET NAMES utf8mb4'
+
+basedir=/usr/local/mysql
+datadir=/usr/local/data/mysql
+port = 3306
+socket=/usr/local/data/mysql/mysql.sock
+
+log-bin=/usr/local/logs/mysql/binlog
+log-bin-index=/usr/local/logs/mysql/binlog.index
+# relay-log=/usr/local/logs/mysql/relaylog
+# relay-log-index=/usr/local/logs/mysql/relaylog.index
+
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld_safe]
+general-log-file=/usr/local/logs/mysql/mysql.log
+log-error=/usr/local/logs/mysql/mysql_err.log
+slow-query-log-file=/usr/local/logs/mysql/mysql_slow_query.log
+pid-file=/usr/local/logs/mysql/mysql.pid
+```
+
+
 # 安装包
 ```
 mysql-5.7.19-linux-glibc2.12-x86_64.tar.gz
