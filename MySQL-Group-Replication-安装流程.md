@@ -58,3 +58,13 @@ log-error=/usr/local/logs/mysql/mysql_err.log
 slow-query-log-file=/usr/local/logs/mysql/mysql_slow_query.log
 pid-file=/usr/local/logs/mysql/mysql.pid
 ```
+
+### 复制到其他机器
+```
+for i in 2 3; do  scp ~/.my.cnf qtj00$i:~/.my.cnf; done
+```
+在各台机器修改如下值(将201替换对应202, 203)
+```
+server_id=201
+loose-group_replication_local_address = "192.168.56.201:33061"
+```
