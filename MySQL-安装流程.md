@@ -188,7 +188,8 @@ START GROUP_REPLICATION;
 ```
 解决方案
 ```
-
+确保几台机器如下配置相同：
+loose-group_replication_group_name = "34888898-43e5-4e23-9378-72ef1edf0757"    # 组名，此处可拿select uuid();生成. 注意：所有机器相同
 ```
 
 
