@@ -123,6 +123,21 @@ set global group_replication_allow_local_disjoint_gtids_join=ON;
 START GROUP_REPLICATION;
 ```
 
+### 问题3
+```
+2017-07-25T09:00:07.762923Z 3 [ERROR] Plugin group_replication reported: 'Timeout on wait for view after joining group'
+2017-07-25T09:00:08.587387Z 0 [Warning] Plugin group_replication reported: '[GCS] Rejecting this message. Group still not configured.'
+2017-07-25T09:00:08.766458Z 3 [Note] Plugin group_replication reported: 'Requesting to leave the group despite of not being a member'
+2017-07-25T09:00:08.766519Z 3 [ERROR] Plugin group_replication reported: '[GCS] The member is leaving a group without being on one.'
+2017-07-25T09:00:08.766911Z 0 [Note] Plugin group_replication reported: 'cli_err 1'
+2017-07-25T09:00:38.769120Z 0 [ERROR] Plugin group_replication reported: '[GCS] Timeout while waiting for the group communication engine to exit!'
+2017-07-25T09:00:38.769170Z 0 [ERROR] Plugin group_replication reported: '[GCS] The member has failed to gracefully leave the group.'
+```
+解决方案
+```
+
+```
+
 
 
 
