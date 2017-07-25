@@ -143,4 +143,30 @@ ERROR 1290 (HY000): The MySQL server is running with the --super-read-only optio
 Query OK, 1 row affected (0.00 sec)
 ```
 
+### 确定 master 机器
+```
+(root@localhost) [sample]> SELECT @@read_only, @@super_read_only;
++-------------+-------------------+
+| @@read_only | @@super_read_only |
++-------------+-------------------+
+|           1 |                 1 |
++-------------+-------------------+
+```
+or
+```
+SELECT b.member_id, b.member_host, b.member_port
+FROM performance_schema.global_status a
+JOIN performance_schema.replication_group_members b
+ON a.variable_value = b.member_id
+WHERE a.variable_name= 'group_replication_primary_member';
+
++--------------------------------------+-------------+-------------+
+| member_id                            | member_host | member_port |
++--------------------------------------+-------------+-------------+
+| 91e08a54-7112-11e7-bc89-000c29326c3b | qtj001      |        3306 |
++--------------------------------------+-------------+-------------+
+1 row in set (0.00 sec)
+
+```
+
 
