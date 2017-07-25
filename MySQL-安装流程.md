@@ -51,6 +51,9 @@ bin/mysqld --initialize --user=qtj &
      2017-07-24T08:56:45.182000Z 1 [Note] A temporary password is generated for root@localhost: d4jf)ttwrNfl
 
 bin/mysql_ssl_rsa_setup
+
+如果如下，则无初始化密码：
+bin/mysqld --initialize --user=qtj --initialize-insecure
 ```
 # 设置和验证
 ```
