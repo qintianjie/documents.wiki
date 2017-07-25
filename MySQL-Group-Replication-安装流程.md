@@ -88,13 +88,13 @@ SET GLOBAL group_replication_bootstrap_group=OFF;
 SELECT * FROM performance_schema.replication_group_members;
 
 
-CREATE DATABASE test;
+CREATE DATABASE sample;
 USE test;
-CREATE TABLE sample(id int PRIMARY KEY, name varchar(20)) CHARACTER SET utf8;
-  INSERT INTO tb_test VALUES(1,'name1');
-  INSERT INTO tb_test VALUES(2,'name2');
-  UPDATE tb_test SET name='name2new' WHERE id=2;
-  SELECT * FROM sample;
+CREATE TABLE t_sample(id int PRIMARY KEY, name varchar(20)) CHARACTER SET utf8;
+  INSERT INTO t_sampleVALUES(1,'name1');
+  INSERT INTO t_sampleVALUES(2,'name2');
+  UPDATE t_sample SET name='name2new' WHERE id=2;
+  SELECT * FROM t_sample;
 ```
 
 ### 第二、三台机器配置
@@ -108,7 +108,39 @@ CHANGE MASTER TO MASTER_USER='mgr', MASTER_PASSWORD='mgr'  FOR CHANNEL 'group_re
 
 INSTALL PLUGIN group_replication SONAME 'group_replication.so';
 show plugins;
-set global group_replication_allow_local_disjoint_gtids_join=ON;
+set global group_replication_allow_local_disjoint_gtids_join=ON;  // 也就这里要指定一下
 START GROUP_REPLICATION;
 SELECT * FROM performance_schema.replication_group_members;
 ```
+
+### 验证
+(root@localhost) [sample]> SELECT * FROM performance_schema.replication_group_members;
++---------------------------+--------------------------------------+-------------+-------------+--------------+
+| CHANNEL_NAME              | MEMBER_ID                            | MEMBER_HOST | MEMBER_PORT | MEMBER_STATE |
++---------------------------+--------------------------------------+-------------+-------------+--------------+
+| group_replication_applier | 2ff3c37d-711b-11e7-ab04-000c2932d28b | qtj003      |        3306 | ONLINE       |
+| group_replication_applier | 91e08a54-7112-11e7-bc89-000c29326c3b | qtj001      |        3306 | ONLINE       |
+| group_replication_applier | 95ac3ee3-7118-11e7-b795-000c29ccc0cb | qtj002      |        3306 | ONLINE       |
++---------------------------+--------------------------------------+-------------+-------------+--------------+
+
+
+在第2、3台机器执行：
+```
+show databases;
+use sample;
+select * from t_sample;
+```
+
+### 验证主从
+在第2、3台执行
+```
+(root@localhost) [sample]> create database test;
+ERROR 1290 (HY000): The MySQL server is running with the --super-read-only option so it cannot execute this statement
+```
+在第1台执行
+```
+(root@localhost) [sample]> create database test;
+Query OK, 1 row affected (0.00 sec)
+```
+
+
