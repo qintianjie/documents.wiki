@@ -65,6 +65,17 @@ bin/mysql_ssl_rsa_setup
 mysql> ALTER USER 'root'@'localhost' IDENTIFIED BY 'root';
 Query OK, 0 rows affected (0.00 sec)
 ```
+### 增加用户
+```
+grant all privileges on *.* to 'root' @'%' identified by 'root';
+flush privileges;
+```
+### 开机自动启动
+```
+sudo chkconfig --add mysql
+sudo chkconfig mysql on
+chkconfig
+```
 ### 设置环境变量
 vim ~/.bashrc
 ```
