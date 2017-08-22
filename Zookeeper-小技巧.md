@@ -76,6 +76,51 @@ myid
 cd zookeeper_root_dir
 java -cp  zookeeper-3.5.3-beta.jar;lib/log4j-1.2.17.jar;lib/slf4j-api-1.7.5.jar; org.apache.zookeeper.server.SnapshotFormatter d:\dev\workspace-neno3\zk003\data\version-2\snapshot.100000000
 ```
+#### 结果范例
+```
+D:\dev\zookeeper>java -cp  zookeeper-3.5.3-beta.jar;lib/log4j-1.2.17.jar;lib/slf4j-api-1.7.5.jar; org.apache.zookeeper.server.SnapshotFormatter d:\dev\workspace-neno3\zk003\data\version-2\snapshot.100000000
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+ZNode Details (count=5):
+----
+/
+  cZxid = 0x00000000000000
+  ctime = Thu Jan 01 08:00:00 CST 1970
+  mZxid = 0x00000000000000
+  mtime = Thu Jan 01 08:00:00 CST 1970
+  pZxid = 0x00000000000000
+  cversion = 0
+  dataVersion = 0
+  aclVersion = 0
+  ephemeralOwner = 0x00000000000000
+  dataLength = 0
+----
+/zookeeper
+  cZxid = 0x00000000000000
+  ctime = Thu Jan 01 08:00:00 CST 1970
+  mZxid = 0x00000000000000
+  mtime = Thu Jan 01 08:00:00 CST 1970
+  pZxid = 0x00000000000000
+  cversion = 0
+  dataVersion = 0
+  aclVersion = 0
+  ephemeralOwner = 0x00000000000000
+  dataLength = 0
+----
+/zookeeper/config
+  cZxid = 0x00000000000000
+  ctime = Thu Jan 01 08:00:00 CST 1970
+  mZxid = 0x00000100000000
+  mtime = Tue Jun 06 19:53:55 CST 2017
+  pZxid = 0x00000000000000
+  cversion = 0
+  dataVersion = -1
+  aclVersion = -1
+  ephemeralOwner = 0x00000000000000
+  dataLength = 140
+----
+```
 
 ### 查看 log
 ```
