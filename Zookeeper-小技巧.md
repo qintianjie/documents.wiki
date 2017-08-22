@@ -127,3 +127,30 @@ ZNode Details (count=5):
 cd zookeeper_root_dir
 java -cp  zookeeper-3.5.3-beta.jar;lib/log4j-1.2.17.jar;lib/slf4j-api-1.7.5.jar; org.apache.zookeeper.server.LogFormatter d:\dev\workspace-neno3\zk003\data\version-2\log.100000001
 ```
+#### 结果范例
+```
+D:\dev\zookeeper>java -cp  zookeeper-3.5.3-beta.jar;lib/log4j-1.2.17.jar;lib/slf4j-api-1.7.5.jar; org.apache.zookeeper.server.LogFormatter d:\dev\workspace-neno3\zk003\data\version-2\log.100000001
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+ZooKeeper Transactional Log File with dbid 0 txnlog format version 2
+17-6-6 下午07时58分42秒 session 0x20006ac04ae0000 cxid 0x0 zxid 0x100000001 createSession 30000
+
+17-6-6 下午07时58分58秒 session 0x20006ac04ae0000 cxid 0x2 zxid 0x100000002 create '/jack,#6b6b,v{s{31,s{'world,'anyone}}},F,1
+
+17-6-6 下午08时03分19秒 session 0x10006ac04820000 cxid 0x0 zxid 0x100000003 createSession 30000
+
+17-6-6 下午08时03分26秒 session 0x10006ac04820000 cxid 0x2 zxid 0x100000004 closeSession null
+17-6-6 下午08时03分30秒 session 0x10006ac04820001 cxid 0x0 zxid 0x100000005 createSession 30000
+
+17-6-6 下午08时03分41秒 session 0x10006ac04820001 cxid 0x3 zxid 0x100000006 create '/jack/001,,v{s{31,s{'world,'anyone}}},F,1
+
+17-6-6 下午08时03分45秒 session 0x10006ac04820001 cxid 0x4 zxid 0x100000007 closeSession null
+17-6-6 下午08时03分47秒 session 0x30006ac4bb90000 cxid 0x0 zxid 0x100000008 createSession 30000
+
+17-6-6 下午08时10分09秒 session 0x30006ac4bb90000 cxid 0x4 zxid 0x100000009 closeSession null
+17-6-6 下午08时10分50秒 session 0x30006ac4bb90001 cxid 0x0 zxid 0x10000000a createSession 30000
+
+17-6-6 下午08时24分45秒 session 0x30006ac4bb90001 cxid 0x0 zxid 0x10000000b closeSession null
+EOF reached after 11 txns.
+```
