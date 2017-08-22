@@ -70,7 +70,7 @@ myid
 启动，验证
 
 
-# 查看 snapshot & log
+# 查看 snapshot
 ### 查看 snapshot
 ```
 cd zookeeper_root_dir
@@ -122,7 +122,7 @@ ZNode Details (count=5):
 ----
 ```
 
-### 查看 log
+# 查看 log
 ```
 cd zookeeper_root_dir
 java -cp  zookeeper-3.5.3-beta.jar;lib/log4j-1.2.17.jar;lib/slf4j-api-1.7.5.jar; org.apache.zookeeper.server.LogFormatter d:\dev\workspace-neno3\zk003\data\version-2\log.100000001
