@@ -32,4 +32,6 @@ sudo perf record -F 99 -a -g -- sleep 30 java -cp attach-main.jar:$JAVA_HOME/lib
 ```
 sudo perf script | ./stackcollapse-perf.pl | ./flamegraph.pl --color=java --hash > flamegraph.svg
 ```
-11. 浏览器（如 chrome） 查看结果
+11. 浏览器（如 chrome） 查看结果  
+12. 效果图
+![image](https://github.com/qintianjie/documents/blob/master/pics/simple/java_fire.png)
