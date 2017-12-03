@@ -3,6 +3,81 @@
  
 # 安装 gitlab
   参考 https://about.gitlab.com/installation/#centos-7 
+  ```
+   <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.sogo.webim</groupId>
+	<artifactId>webim-demo</artifactId>
+	<version>0.0.3-SNAPSHOT</version>
+
+	<dependencies>
+		<dependency>
+			<groupId>io.netty</groupId>
+			<artifactId>netty-all</artifactId>
+			<version>4.1.17.Final</version>
+		</dependency>
+	</dependencies>
+
+	<distributionManagement>
+		<repository>
+			<id>releases</id>
+			<name>Nexus Release Repository</name>
+			<url>http://192.168.56.20:8081/nexus/content/repositories/releases/</url>
+		</repository>
+		<snapshotRepository>
+			<id>snapshotsdeploy</id>
+			<name>Nexus Snapshot Repository</name>
+			<url>http://192.168.56.20:8081/nexus/content/repositories/snapshots/</url>
+		</snapshotRepository>
+	</distributionManagement>
+	<scm>
+		<connection>scm:git:http://192.168.56.20/qtj/webim-demo.git</connection>
+		<developerConnection>scm:git:http://192.168.56.20/qtj/webim-demo.git</developerConnection>
+		<url>http://192.168.56.20/qtj/webim-demo/tree/master</url>
+	  <tag>webim-demo-0.0.1</tag>
+  </scm>
+
+	<build>
+		<plugins>
+			<!-- mvn scm:checkin -Dmessage="代码提交日志" #代码提交 
+				 mvn scm:update #代码更新 
+		    -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-scm-plugin</artifactId>
+				<version>1.9.5</version>
+				<configuration>
+					<connectionType>developerConnection</connectionType>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-release-plugin</artifactId>
+				<version>2.5.3</version>
+				<!-- 
+				<configuration>
+					<username>qtj</username>
+					<password>qtjqtj001</password>
+					<tagBase>http://192.168.56.20/qtj/webim-demo/tree/tags</tagBase>
+					<releaseProfiles>release</releaseProfiles>
+				</configuration>
+				 -->
+			</plugin>
+			<plugin>  
+              <groupId>org.apache.maven.plugins</groupId>  
+              <artifactId>maven-compiler-plugin</artifactId>  
+              <version>3.7.0</version>
+              <configuration>
+              	 <source>1.8</source>
+                 <target>1.8</target>
+                  <encoding>UTF-8</encoding>
+              </configuration>
+          </plugin>  
+		</plugins>
+	</build>
+</project>
+  ```
   
 # 安装 nexus
   下载 nexus， 解压，执行：  
