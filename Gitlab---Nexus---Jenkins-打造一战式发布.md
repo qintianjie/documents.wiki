@@ -82,6 +82,132 @@
 # 安装 nexus
   下载 nexus， 解压，执行：  
    /opt/dev/service/nexus/bin/nexus  start
+   ```
+      <?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <pluginGroups>
+  </pluginGroups>
+
+  <proxies>
+  </proxies>
+
+  <servers>
+	<server>
+      <id>snapshotsdeploy</id>
+      <username>deployment</username>
+      <password>deployment123</password>
+    </server>
+	<server>
+      <id>releasesdeploy</id>
+      <username>deployment</username>
+      <password>deployment123</password>
+    </server>
+  </servers>
+ 
+  <mirrors> 
+	 <mirror>
+      <id>nexus-snapshots</id>
+      <mirrorOf>snapshots</mirrorOf>
+      <url>http://192.168.56.20:8081/nexus/content/repositories/snapshots/</url>
+    </mirror>
+    <mirror>
+      <id>nexus-releases</id>
+      <mirrorOf>releases</mirrorOf>
+      <url>http://192.168.56.20:8081/nexus/content/repositories/releases/</url>
+    </mirror>
+	<mirror>
+      <id>nexus-public</id>
+      <mirrorOf>public</mirrorOf>
+      <url>http://192.168.56.20:8081/nexus/content/repositories/public/</url>
+    </mirror> 
+    <mirror>
+      <id>nexus-central</id>
+	  <mirrorOf>*</mirrorOf>
+	  <url>http://192.168.56.20:8081/nexus/content/repositories/central/</url>
+    </mirror>
+  </mirrors>
+
+  <profiles>
+	<profile>    
+		<id>jdk-1.8</id>    
+		<activation>    
+			<activeByDefault>true</activeByDefault>    
+			<jdk>1.8</jdk>    
+		</activation>    
+		<properties>    
+			<maven.compiler.source>1.8</maven.compiler.source>    
+			<maven.compiler.target>1.8</maven.compiler.target>    
+			<maven.compiler.compilerVersion>1.8</maven.compiler.compilerVersion>    
+		</properties>    
+	</profile>
+    <profile>
+      <id>public</id>
+      <repositories>
+        <repository>
+          <id>central</id>
+          <url>http://nexus-central</url>
+          <releases>
+				<enabled>true</enabled>
+				<updatePolicy>always</updatePolicy>
+		  </releases>
+          <snapshots>
+				<enabled>true</enabled>
+				<updatePolicy>always</updatePolicy>
+		  </snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>central</id>
+          <url>http://nexus-central</url>
+          <releases><enabled>true</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+    <profile>
+      <id>public-snapshots</id>
+      <repositories>
+        <repository>
+          <id>public-snapshots</id>
+          <url>http://public-snapshots</url>
+          <releases><enabled>false</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </repository>
+      </repositories>
+     <pluginRepositories>
+        <pluginRepository>
+          <id>public-snapshots</id>
+          <url>http://public-snapshots</url>
+          <releases><enabled>false</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+	<profile>
+      <id>nexus-releases</id>
+      <repositories>
+        <repository>
+          <id>nexus-releases</id>
+          <url>http://nexus-releases</url>
+          <releases><enabled>false</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </repository>
+      </repositories>
+     <pluginRepositories>
+        <pluginRepository>
+          <id>nexus-releases</id>
+          <url>http://nexus-releases</url>
+          <releases><enabled>false</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+</settings>
+   ```
 
 # 安装 jenkins 
    ```java
@@ -101,9 +227,9 @@
    ```
     1. 打开 jenkins
     2. 选择 build-project
-    3. 构建触发器 --> URL:  http://192.168.56.200:8880/project/webim-demo-dev-build , 拷贝
+    3. 构建触发器 --> URL:  http://192.168.56.20:8880/project/webim-demo-dev-build , 拷贝
     -----
-    4. 打开 gitlab ,   http://192.168.56.200
+    4. 打开 gitlab ,   http://192.168.56.20
     5. 选择对应 project
     6. setting --> integrations -->  将 3 得到的URL填到 webhooks 对应的 URL, 点击 "Add Webhook" 完成
    ```
