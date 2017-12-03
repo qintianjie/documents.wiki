@@ -1,5 +1,6 @@
 # 配置 ssh 免密登录
-   https://github.com/qintianjie/documents/wiki/Linux-%E5%B0%8F%E6%8A%80%E5%B7%A7 
+   https://github.com/qintianjie/documents/wiki/Linux-%E5%B0%8F%E6%8A%80%E5%B7%A7
+ 
 # 安装 gitlab
   参考 https://about.gitlab.com/installation/#centos-7 
   
