@@ -21,5 +21,16 @@
 	 scp target/webim*.jar qtj@aly001:/opt/qtj/project
 	 echo "scp to aly001"
    ```
+
+# 配置gitlab 提交自动触发
+   ```
+    1. 打开 jenkins
+    2. 选择 build-project
+    3. 构建触发器 --> URL:  http://192.168.56.200:8880/project/webim-demo-dev-build , 拷贝
+    -----
+    4. 打开 gitlab ,   http://192.168.56.200
+    5. 选择对应 project
+    6. setting --> integrations -->  将 3 得到的URL填到 webhooks 对应的 URL, 点击 "Add Webhook" 完成
+   ```
   
  
