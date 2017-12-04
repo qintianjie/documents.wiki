@@ -6,7 +6,7 @@ mvn release:prepre
 mvn release:rollback
 mvn release:perform
 
-# ======================================= 具体配置 ===================================================
+# ====== 具体配置 ======
 ## 配置 ssh 免密登录
    https://github.com/qintianjie/documents/wiki/Linux-%E5%B0%8F%E6%8A%80%E5%B7%A7
  
