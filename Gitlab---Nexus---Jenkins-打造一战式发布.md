@@ -1,10 +1,10 @@
 # 相关命令
-mvn clean deploy
+mvn clean deploy   
 
-mvn release:clean
-mvn release:prepre
-mvn release:rollback
-mvn release:perform
+mvn release:clean   
+mvn release:prepre   
+mvn release:rollback   
+mvn release:perform   
 
 # ====== 具体配置 ======
 ## 配置 ssh 免密登录
