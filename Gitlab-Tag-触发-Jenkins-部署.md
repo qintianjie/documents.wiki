@@ -13,5 +13,13 @@
                 */master
     3.  --> 构建触发器  
          勾选： Build when a change is pushed to GitLab. GitLab CI Service URL: http://192.168.56.200:8880/project/base-springboot-parent
+         如需安全码，可:
+          ---> 高级 ---> Secret token ---> Generate --> 得到  Secret Token
          勾选:  Poll SCM
    ```
+
+# Gitlab  配置
+  ```
+    1. 根据上述 3 得到的URL： http://192.168.56.200:8880/project/base-springboot-parent
+    2.  Gitlab --> project --> base-springboot-parent  --> Settings --> Integration 
+  ```
