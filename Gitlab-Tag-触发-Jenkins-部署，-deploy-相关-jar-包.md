@@ -1,6 +1,33 @@
 # 例子
    git@192.168.56.200:common-tools/base-springboot-parent.git/
 
+# Pom 配置
+  SCM 配置    
+  ```
+  <scm>
+		<connection>scm:git:git@192.168.56.200:common-tools/base-springboot-parent.git</connection>
+		<developerConnection>scm:git:git@192.168.56.200:common-tools/base-springboot-parent.git</developerConnection>
+		<url>git@192.168.56.200:common-tools/base-springboot-parent/tree/master</url>
+		<tag>HEAD</tag>
+	</scm>
+  ```
+
+  Nexus 配置   
+  ```
+	<distributionManagement>
+		<repository>
+			<id>releasesdeploy</id>
+			<name>Nexus Release Repository</name>
+			<url>http://192.168.56.200:8081/nexus/content/repositories/releases/</url>
+		</repository>
+		<snapshotRepository>
+			<id>snapshotsdeploy</id>
+			<name>Nexus Snapshot Repository</name>
+			<url>http://192.168.56.200:8081/nexus/content/repositories/snapshots/</url>
+		</snapshotRepository>
+	</distributionManagement>
+  ```
+
 # Jenkins 配置
    ```
    1. Jenkins 创建 base-springboot-parent
