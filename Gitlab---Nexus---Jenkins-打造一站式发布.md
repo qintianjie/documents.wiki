@@ -82,15 +82,19 @@ mvn release:perform
    2. 选择项目 --> 配置 -->  源码管理 --> Git --> Repositories
           	Repository URL: git@192.168.56.200:common-tools/base-springboot-parent.git
                 Credentials:    ssh 配置 
-      ---> 高级 ----> RefSpec:  
-                +refs/tags/*:refs/remotes/origin/tags/*
-      ---> Branch Specifier (blank for 'any')
-                */master
+      
     3.  --> 构建触发器  
          勾选： Build when a change is pushed to GitLab. GitLab CI Service URL: http://192.168.56.200:8880/project/base-springboot-parent
          如需安全码，可:
           ---> 高级 ---> Secret token ---> Generate --> 得到  Secret Token 【150553a19b0047af31d2f87d497e8938】
          勾选:  Poll SCM
+   ```
+   如有问题，在 2 中选择：   
+   ```
+     ---> 高级 ----> RefSpec:  
+                +refs/tags/*:refs/remotes/origin/tags/*
+      ---> Branch Specifier (blank for 'any')
+                */master
    ```
 
 # 3. Gitlab  配置
@@ -109,6 +113,5 @@ mvn release:perform
    2.  执行 mvn release 相关命令
        mvn release:clean
        mvn release:prepare   ----> jenkins 触发新的构建
-       mvn release:perform
-   3.  观察 nexus 同时发现 对应 tag 也发布
+       mvn release:perform   ----> 发布并 deploy 到 nexus 上去
   ```
