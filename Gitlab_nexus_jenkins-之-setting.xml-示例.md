@@ -1,0 +1,140 @@
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <pluginGroups>
+  </pluginGroups>
+
+  <proxies>
+  </proxies>
+
+  <servers>
+    <!-- 这里username & password 为 nexus 的 deployment 权限，根据  
+	     Security ===> Users 可查看 -->
+	<server>
+      <id>snapshotsdeploy</id>
+      <username>deployment</username>
+      <password>deployment123</password>
+    </server>
+	<server>
+      <id>releasesdeploy</id>
+      <username>deployment</username>
+      <password>deployment123</password>
+    </server>
+  </servers>
+
+  <mirrors>
+	 <mirror>
+      <id>snapshots</id>
+      <mirrorOf>snapshots</mirrorOf>
+      <url>http://192.168.56.200:8081/nexus/content/repositories/snapshots/</url>
+    </mirror>
+    <mirror>
+      <id>releases</id>
+      <mirrorOf>releases</mirrorOf>
+      <url>http://192.168.56.200:8081/nexus/content/repositories/releases/</url>
+    </mirror>
+	<mirror>
+      <id>central</id>
+      <mirrorOf>central</mirrorOf>
+      <url>http://192.168.56.200:8081/nexus/content/repositories/central/</url>
+    </mirror>
+  </mirrors>
+
+  <profiles>
+    <profile>
+      <id>snapshots</id>
+	  <activation>    
+			<activeByDefault>false</activeByDefault>    
+			<jdk>1.8</jdk>    
+		</activation>    
+		<properties>    
+			<maven.compiler.source>1.8</maven.compiler.source>    
+			<maven.compiler.target>1.8</maven.compiler.target>    
+			<maven.compiler.compilerVersion>1.8</maven.compiler.compilerVersion>    
+	  </properties> 
+      <repositories>
+        <repository>
+          <id>snapshots</id>
+          <url>http://snapshots</url>
+          <releases><enabled>true</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </repository>
+      </repositories>
+     <pluginRepositories>
+        <pluginRepository>
+          <id>snapshots</id>
+          <url>http://snapshots</url>
+          <releases><enabled>true</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+	
+	<profile>
+      <id>releases</id>
+	  <activation>    
+			<activeByDefault>false</activeByDefault>    
+			<jdk>1.8</jdk>    
+		</activation>    
+		<properties>    
+			<maven.compiler.source>1.8</maven.compiler.source>    
+			<maven.compiler.target>1.8</maven.compiler.target>    
+			<maven.compiler.compilerVersion>1.8</maven.compiler.compilerVersion>    
+	  </properties> 
+      <repositories>
+        <repository>
+          <id>releases</id>
+          <url>http://releases</url>
+          <releases><enabled>true</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </repository>
+      </repositories>
+     <pluginRepositories>
+        <pluginRepository>
+          <id>releases</id>
+          <url>http://releases</url>
+          <releases><enabled>true</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+	
+	<profile>
+      <id>central</id>
+	  <activation>    
+			<activeByDefault>false</activeByDefault>    
+			<jdk>1.8</jdk>    
+		</activation>    
+		<properties>    
+			<maven.compiler.source>1.8</maven.compiler.source>    
+			<maven.compiler.target>1.8</maven.compiler.target>    
+			<maven.compiler.compilerVersion>1.8</maven.compiler.compilerVersion>    
+	  </properties>    
+      <repositories>
+        <repository>
+          <id>central</id>
+          <url>http://central</url>
+          <releases><enabled>true</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>central</id>
+          <url>http://central</url>
+          <releases><enabled>true</enabled><updatePolicy>always</updatePolicy></releases>
+          <snapshots><enabled>true</enabled><updatePolicy>always</updatePolicy></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+  
+  <activeProfiles>
+	<activeProfile>snapshots</activeProfile>
+	<activeProfile>releases</activeProfile>
+	<activeProfile>central</activeProfile>
+  </activeProfiles>
+</settings>
+```
