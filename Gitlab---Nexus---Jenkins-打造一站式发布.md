@@ -45,11 +45,11 @@ mvn release:perform
     6. setting --> integrations -->  将 3 得到的URL填到 webhooks 对应的 URL, 点击 "Add Webhook" 完成
    ```
 
-# =================================================================
+# ===========================
 # 以下述例子演示基于 Tag 提交的自动CI/CD 流程
    git@192.168.56.200:common-tools/base-springboot-parent.git/
 
-# Pom 配置
+# 1. Pom 配置
   SCM 配置    
   ```
   <scm>
@@ -76,7 +76,7 @@ mvn release:perform
 	</distributionManagement>
   ```
 
-# Jenkins 配置
+# 2. Jenkins 配置
    ```
    1. Jenkins 创建 base-springboot-parent
    2. 选择项目 --> 配置 -->  源码管理 --> Git --> Repositories
@@ -93,7 +93,7 @@ mvn release:perform
          勾选:  Poll SCM
    ```
 
-# Gitlab  配置
+# 3. Gitlab  配置
   ```
     1. 根据上述 3 得到 【URL】http://192.168.56.200:8880/project/base-springboot-parent
                       【Secret Token】 150553a19b0047af31d2f87d497e8938
@@ -103,7 +103,7 @@ mvn release:perform
           Tag push events
   ```
 
-# 测试
+# 4. 测试
   ```
    1.  修改源码，通过 git 提交，观察 jenkins 无自动触发
    2.  执行 mvn release 相关命令
