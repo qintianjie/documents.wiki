@@ -31,6 +31,19 @@ mvn release:perform
      # 修改启动端口
      application-port=9992
    ```
+   添加到 service 启动 (可选)
+   ```
+     vi /etc/init.d/nexus
+         NEXUS_HOME="/opt/service/nexus"
+         RUN_AS_USER=qtj
+     cp ./bin/nexus /etc/init.d/
+     chown -R qtj.qtj /opt/service/nexus
+
+     ###自启动
+     chkconfig --add nexus
+     chkconfig --list|grep nexus
+     service nexus start
+   ```
 
 ## 安装 gitlab
   参考 https://about.gitlab.com/installation/#centos-7 
