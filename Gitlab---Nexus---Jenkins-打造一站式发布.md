@@ -13,7 +13,24 @@ mvn release:perform
 ## 安装 nexus
   下载 nexus， 解压，执行：  
    /opt/dev/service/nexus/bin/nexus  start
-  具体 settings.xml 参考： [settings.xml](https://github.com/qintianjie/documents/wiki/Gitlab_nexus_jenkins-%E4%B9%8B-setting.xml-%E7%A4%BA%E4%BE%8B)
+  具体 settings.xml 参考： [settings.xml](https://github.com/qintianjie/documents/wiki/Gitlab_nexus_jenkins-%E4%B9%8B-setting.xml-%E7%A4%BA%E4%BE%8B)  
+
+  可选配置(出错修改)：  
+   ./bin/nexus
+   ```
+    # 启动用户
+    RUN_AS_USER=qtj
+   ```
+   ./bin/jsw/conf/wrapper.conf
+   ```
+     # 改成绝对路径
+     wrapper.java.command=/opt/service/jdk/bin/java
+   ```
+   ./conf/nexus.properties
+   ```
+     # 修改启动端口
+     application-port=9992
+   ```
 
 ## 安装 gitlab
   参考 https://about.gitlab.com/installation/#centos-7 
