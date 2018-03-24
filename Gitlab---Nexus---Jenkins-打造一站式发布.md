@@ -51,6 +51,13 @@ mvn release:perform
   
 
 ## 安装 jenkins 
+   ### 通过 rpm 包安装
+   ```
+    https://wiki.jenkins.io/display/JENKINS/Installing+Jenkins+on+Red+Hat+distributions
+    修改 /etc/sysconfig/jenkins   --> JENKINS_JAVA_CMD , JENKINS_PORT 等
+    service jenkins start
+   ```
+   通过 war 启动
    ```java
    1. download  jenkins.war
    2. java -jar jenkins.war --httpPort=8880 &
