@@ -51,7 +51,7 @@ mvn release:perform
   
 
 ## 安装 jenkins 
-   ### 通过 rpm 包安装
+   通过 rpm 包安装
    ```
     https://wiki.jenkins.io/display/JENKINS/Installing+Jenkins+on+Red+Hat+distributions
     修改 /etc/sysconfig/jenkins   --> JENKINS_JAVA_CMD , JENKINS_PORT 等
@@ -60,9 +60,16 @@ mvn release:perform
    通过 war 启动
    ```java
    1. download  jenkins.war
-   2. java -jar jenkins.war --httpPort=8880 &
-   3. login by default pasword & create admin user
-   4. 用户 --> 选择用户名 --> 设置 --> 查看 API token --> set SSH public key
+   2. BUILD_ID=dontKillMe nohup java -Dhudson.util.ProcessTree.disable=true -jar /opt/service/jenkins.war --httpPort=9993 > /opt/service/jenkins.log  2>&1 &
+
+   这里可以 alias 如下：
+   alias jenkinsstart='BUILD_ID=dontKillMe nohup java -Dhudson.util.ProcessTree.disable=true -jar /opt/service/jenkins.war --httpPort=9993 > /opt/service/jenkins.log  2>&1 &'
+   ```
+   操作:
+   ```
+   1. login by default pasword & create admin user
+   2. 用户 --> 选择用户名 --> 设置 --> 查看 API token --> set SSH public key
+   ```
    ---- 配置 ----
    1. 系统管理设置里面设置：  java, maven
    2. create build, execute shell:
