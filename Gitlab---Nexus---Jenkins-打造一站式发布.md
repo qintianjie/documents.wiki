@@ -48,6 +48,19 @@ mvn release:perform
 ## 安装 gitlab
   参考 https://about.gitlab.com/installation/#centos-7 
   mvn 项目 pom 文件参考 [pom.xml](https://github.com/qintianjie/documents/wiki/Gitlab_nexus_jenkins-%E4%B9%8B-pom.xml-%E7%A4%BA%E4%BE%8B)
+
+   修改启动端口号:
+   ```
+   vim /var/opt/gitlab/nginx/conf/gitlab-http.conf
+   ```
+   修改初始密码
+   ```
+    su - git
+    gitlab-rails console production
+    user = User.where(id:1).first   // or  user=User.find_by(email:'xxx@mail.com')
+    user.password='rootroot'
+    user.save!
+   ```
   
 
 ## 安装 jenkins 
