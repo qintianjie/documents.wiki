@@ -126,6 +126,13 @@ Query OK, 0 rows affected (0.00 sec)
 grant all privileges on *.* to 'root' @'%' identified by 'root';
 flush privileges;
 ```
+
+### MySQL 8 增加用户
+```
+grant all privileges on *.* to priv_to_all;
+create user 'root'@'%' identified by 'root';
+grant 'priv_to_all' to 'root'@'%';
+```
 ### 开机自动启动
 ```
 sudo chkconfig --add mysql
