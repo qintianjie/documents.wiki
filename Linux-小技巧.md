@@ -44,3 +44,9 @@ hostnamectl set-hostname qtj001
 export PS1="\[\e[31;1m\]\u@\h\[\e[31;1m\] \w \$\[\e[32;0m\]"
 export PS1="\[\e[35;1m\]\u@\h\[\e[35;1m\] \w \$\[\e[32;0m\]"
 ```
+
+### IPV6 禁用
+netstat -tuln  
+/etc/default/grub  在GRUB_CMDLINE_LINUX加上的后面句首加上ipv6.disable=1  
+grub2-mkconfig -o /boot/grub2/grub.cfg   
+重启 
