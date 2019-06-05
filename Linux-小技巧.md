@@ -27,25 +27,9 @@ A -> B
 同上步骤设置  B -> A
 ```
 
-###  免登录 shell 脚本, 注意输入参数与 ssh-key-gen 输入的文件名相同
-#/bin/bash
-echo "start ...$#"
+###  免登录 shell 脚本, 注意输入参数与 ssh-key-gen 输入的文件名相同  
+https://github.com/qintianjie/documents/wiki/ssh.sh 
 
-if [[ $# < 1 ]]; then
-  echo "must input put name"
-  exit 1
-fi
-
-file_name=$1
-echo $file_name
-ssh-keygen -t rsa
-echo "IdentityFile ~/.ssh/$file_name" >> ~/.ssh/config
-chmod 600 ~/.ssh/config
-
-ssh qtj01
-ssh qtj02
-ssh qtj03
-ssh qtj04
 ###  CentOS 关闭防火墙
 ```
 sudo systemctl stop firewalld.service #停止firewall
