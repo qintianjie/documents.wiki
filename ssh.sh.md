@@ -15,8 +15,8 @@ chmod 600 ~/.ssh/config
 
 for i in `seq 0  4`  
 do  
-  _# remote hostname are qtj@qtj0X  _  
-  _# make sure add to /etc/hosts first _  
+  # remote hostname are qtj@qtj0X   
+  # make sure add to /etc/hosts first   
   ssh-copy-id -i $file_name.pub qtj@qtj0$i  
   chmod 600 ~/.ssh/authorized_keys  
   ssh qtj0$i  
