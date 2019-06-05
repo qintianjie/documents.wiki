@@ -1,5 +1,5 @@
 #/bin/bash  
-echo "start ...$#"  
+echo "start ...$#"    
 
 if [[ $# < 1 ]]; then  
   echo "must input pub file name"  
@@ -8,11 +8,16 @@ fi
 
 file_name=$1  
 echo $file_name  
-ssh-keygen -t rsa  
+ssh-keygen -t rsa -f $file_name  
 echo "IdentityFile ~/.ssh/$file_name" >> ~/.ssh/config  
 chmod 600 ~/.ssh/config  
 
-ssh qtj01  
-ssh qtj02  
-ssh qtj03  
-ssh qtj04  
+
+for i in `seq 0  4`  
+do  
+  _# remote hostname are qtj@qtj0X  _
+  _# make sure add to /etc/hosts first _ 
+  ssh-copy-id -i $file_name.pub qtj@qtj0$i  
+  chmod 600 ~/.ssh/authorized_keys  
+  ssh qtj0$i  
+done   
