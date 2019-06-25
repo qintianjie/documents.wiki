@@ -50,3 +50,20 @@ netstat -tuln
 /etc/default/grub  在GRUB_CMDLINE_LINUX加上的后面句首加上ipv6.disable=1  
 grub2-mkconfig -o /boot/grub2/grub.cfg   
 重启 
+
+### 网卡从 eth0 开始  
+ifconfig / ip a / dmesg |grep eth 等查看  
+/etc/default/grub  在GRUB_CMDLINE_LINUX加上的后面句首加上 net.ifnames=0 biosdevname=0     
+grub2-mkconfig -o /boot/grub2/grub.cfg  
+重启  
+
+最终的配置:   
+```
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR="$(sed 's, release .*$,,g' /etc/system-release)"
+GRUB_DEFAULT=saved
+GRUB_DISABLE_SUBMENU=true
+GRUB_TERMINAL_OUTPUT="console"
+GRUB_CMDLINE_LINUX="ipv6.disable=1 net.ifnames=0 biosdevname=0 crashkernel=auto rd.lvm.lv=centos/root rd.lvm.lv=centos/swap rhgb quiet"
+GRUB_DISABLE_RECOVERY="true"
+```
