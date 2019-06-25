@@ -67,3 +67,15 @@ GRUB_TERMINAL_OUTPUT="console"
 GRUB_CMDLINE_LINUX="ipv6.disable=1 net.ifnames=0 biosdevname=0 crashkernel=auto rd.lvm.lv=centos/root rd.lvm.lv=centos/swap rhgb quiet"
 GRUB_DISABLE_RECOVERY="true"
 ```
+
+修改网卡名：  
+```
+root@qtj04 /etc/sysconfig/network-scripts $mv ifcfg-ens33 ifcfg-eth0
+root@qtj04 /etc/sysconfig/network-scripts $mv ifcfg-ens37 ifcfg-eth1
+root@qtj04 /etc/sysconfig/network-scripts $vim ifcfg-eth0
+root@qtj04 /etc/sysconfig/network-scripts $vim ifcfg-eth1
+
+修改
+NAME=eth0
+DEVICE=eth0
+```
