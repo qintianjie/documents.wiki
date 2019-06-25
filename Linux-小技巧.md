@@ -78,4 +78,8 @@ root@qtj04 /etc/sysconfig/network-scripts $vim ifcfg-eth1
 修改
 NAME=eth0
 DEVICE=eth0
+
+/etc/init.d/network restart
+
+ifconfig  查看
 ```
