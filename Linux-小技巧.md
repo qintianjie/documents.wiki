@@ -83,3 +83,8 @@ DEVICE=eth0
 
 ifconfig  查看
 ```
+
+### Python & pip3 安装  
+```
+./configure --prefix=/usr/local/python3 --enable-optimizations --with-ssl
+```
