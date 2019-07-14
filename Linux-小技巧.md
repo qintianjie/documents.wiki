@@ -1,3 +1,18 @@
+### 内核升级  
+```
+yum -y update
+rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+rpm -Uvh https://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
+yum --disablerepo="*" --enablerepo="elrepo-kernel" list available
+# 其中 kernel-lt 是长期支持， kernel-mt 是最新稳定版
+yum --enablerepo=elrepo-kernel install -y kernel-lt
+
+awk -F\' '$1=="menuentry " {print i++ " : " $2}' /etc/grub2.cfg
+vim /etc/default/grub  修改  GRUB_DEFAULT=0  
+
+重启 unmae -r 查看
+```
+
 ### SSH 免登录 
 
 ```
