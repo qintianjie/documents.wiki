@@ -13,6 +13,10 @@ vim /etc/default/grub  修改  GRUB_DEFAULT=0
 重启 unmae -r 查看
 ```
 
+### 安装源
+```
+yum -y install epel-release
+```
 ### SSH 免登录 
 
 ```
