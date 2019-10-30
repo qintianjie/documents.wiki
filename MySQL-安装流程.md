@@ -133,6 +133,12 @@ grant all privileges on *.* to priv_to_all;
 create user 'root'@'%' identified by 'root';
 grant 'priv_to_all' to 'root'@'%';
 ```
+or
+```
+create user 'userrw'@'%' identified by '123';
+grant all privileges on db_name.* to 'userrw'@'%';
+flush privileges;
+```
 ### 开机自动启动
 ```
 sudo chkconfig --add mysql
