@@ -101,6 +101,9 @@ DEVICE=eth0
 /etc/init.d/network restart
 
 ifconfig  查看
+
+新系统，确保 /etc/resolve.conf 有
+nameserver 192.168.56.2
 ```
 
 ### Python & pip3 安装  
