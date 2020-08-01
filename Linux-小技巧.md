@@ -11,6 +11,9 @@ awk -F\' '$1=="menuentry " {print i++ " : " $2}' /etc/grub2.cfg
 vim /etc/default/grub  修改  GRUB_DEFAULT=0  
 
 重启 unmae -r 查看
+
+升级安装的组件
+dnf update
 ```
 
 ### 安装源
